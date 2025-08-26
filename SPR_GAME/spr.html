@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="spr.css">
+</head>
+<body>
+    <button onclick="playermove('rock')">🪨</button>
+    <button onclick="playermove('paper')">🗞️</button>
+    <button onclick="playermove('scissor')">✂️</button>
+    <p id="demo"></p>
+
+ 
+    <script>
+
+        const score={
+            wins:0,
+            lost:0,
+            tie:0,
+
+        };
+        function playermove(value){
+        let computermove=Math.random();
+        let result=" ";
+        let compmove=" ";
+        let total=" ";
+        
+        if(computermove>=0 && computermove <1/3){
+            console.log(`computer picked: rock`);
+            compmove="rock";  
+        }
+        else if(computermove >=1/3 && computermove<2/3){
+            console.log(`computer picked: paper`);
+            compmove="paper"; 
+        }
+        else if(computermove >=2/3 && computermove <1){
+            console.log(`computer picked: scissor`);
+            compmove="scissor";
+        }
+
+            if(value=='rock'){
+                if(compmove=="rock"){
+                    console.log("draw");
+                    total="draw";
+                }
+                else if(compmove=="paper"){
+                    console.log("loose");
+                    total="loose";
+                }
+                else if(compmove=="scissor"){
+                    console.log("win");
+                    total="win";
+                }
+                result="rock 🪨";
+            }
+
+
+            if(value=='paper'){
+                if(compmove=="rock"){
+                    console.log("win");
+                    total="win";
+                }
+                else if(compmove=="paper"){
+                    console.log("draw");
+                    total="draw";
+                }
+                else if(compmove=="scissor"){
+                    console.log("loose");
+                    total="loose";
+                }
+                result="paper 🗞️";
+            }
+
+            if(value=='scissor'){
+                if(compmove=="rock"){
+                    console.log("loose");
+                    total="loose";
+                }
+                else if(compmove=="paper"){
+                    console.log("win");
+                    total="win";
+                }
+                else if(compmove=="scissor"){
+                    console.log("draw");
+                    total="draw";
+                }
+                result="scissor ✂️";
+            }
+            if(total==="win"){
+                score.wins++;
+            }
+            else if(total==="losse"){
+                score.lost++;
+            }
+            else if(total==="draw"){
+                score.tie++;
+            }
+            console.log("<br>"+"<br>");
+
+           console.log(`you picked ${result} computer picked ${compmove} ${total} <br> `); 
+           document.getElementById("demo").innerHTML=`you picked ${result} computer picked ${compmove} result ${total}
+            <br> Wins:${score.wins}, Loss:${score.lost}, tie:${score.tie}`;
+           console.log(``); 
+            
+
+
+           if(total=="win"){
+            console.log("congratulation🎉🍾");
+           }
+           else if(total=="loose"){
+            console.log("you loose 😒😒");
+           }
+           else if(total=="draw"){
+            console.log("try again 😗😗");
+           }
+        }
+
+        
+    </script>
+
+
+</body>
+</html>
