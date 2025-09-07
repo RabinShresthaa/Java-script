@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        button{
+            background-color: black;
+            color:white;  
+            padding:30px;
+            transition-duration: 0.8s;
+            cursor:pointer;
+            border-radius:30px;
+            
+            
+        }
+        button:hover{
+            background-color: aqua;
+            color:black;
+            font-size: large;
+            border-color:rgb(255, 197, 73);
+            border-radius:20px;
+            box-shadow:  10px 10px rgb(57, 48, 48);
+
+        }
+    </style>
+</head>
+<body>
+    <button onclick="playermove('rock')">Rock</button>
+    <button onclick="playermove('paper')">paper</button>
+    <button onclick="playermove('scissor')">scissor</button>
+
+    <script>
+
+        function playermove(value){
+
+            let random=Math.random();
+        let compmove;
+        let result;
+            if(random >=0 &&random<=1/3){
+            compmove="rock";
+            
+        }
+        else if(random >1/3 && random<=2/3){
+            compmove="paper";
+           
+        }
+        else if(random>2/3 && random<=1){
+            compmove="scissor";
+           
+        }
+
+            if(value=='rock'){
+
+                if(compmove=="rock"){
+                    console.log("its a tie");
+                    result="its a tie";
+                }
+                else if(compmove=="paper"){
+                    console.log("comp win");
+                    result="you lost";
+                }
+                else if(compmove=="scissor"){
+                    console.log("player win");
+                    result="its a win";
+                }
+            }
+        else if(value=='paper'){
+
+            if(compmove=="rock"){
+                    console.log("player win");
+                    result="its a win";
+                }
+                else if(compmove=="paper"){
+                    console.log("its a tie");
+                    result="its a tie";
+                }
+                else if(compmove=="scissor"){
+                    console.log("comp win");
+                    result="its a loss";
+                }
+
+        }
+        else if(value=='scissor'){
+            if(compmove=="rock"){
+                    console.log("comp won");
+                    result="its a loss";
+                }
+                else if(compmove=="paper"){
+                    console.log("player win");
+                    result="its a win";
+                }
+                else if(compmove=="scissor"){
+                    console.log("its a tie");
+                    result="its a tie";
+                }
+
+        }
+        console.log("you picked"+" "+ value+" "+ "computer picked"+" "+compmove+" "+result);
+
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>
+        Calculator
+    </p>
+    <input placeholder="enter the cost" class="cost"
+     onkeydown="handel(event)" >
+    <button >calcuate</button>
+    <p id="display"></p>
+
+    <script>
+        function handel(event){
+            console.log(event.key);
+            if(event.key ==='Enter'){
+        calculate();
+     }
+        }
+
+        function calculate(){
+            const number=document.querySelector('.cost');
+            let num=Number(number.value);
+
+         
+             if(num >=40){
+                document.querySelector('#display').innerHTML=`$${num}`;
+             }
+             else if( num <40){
+                num=(num+10);
+                document.querySelector('#display').innerHTML=`$${num}`;
+             }
+            console.log(num);
+        }
+
+       
+    </script>
+
+</body>
+</html>

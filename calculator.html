@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>calculator</h1>
+
+    <input onkeydown="handel(event)" placeholder="enter the value1" class="num1">
+    <select id="operator">
+        <option value="+">+</option>
+        <option value="-">-</option>
+        <option value="*">*</option>
+        <option value="/">/</option>
+    </select>
+    <input onkeydown="handel(event)" placeholder="enter the value2" class="num2">
+
+    <button onclick="calcuate()">calcuate</button>
+    <p id="demo"></p>
+
+    <script>
+
+        function handel(event){
+            if(event.key==='Enter'){
+                calcuate();
+            }
+            console.log("typing....");
+            
+        }
+
+        function calcuate(){
+            console.log("hello");
+
+        const num1=document.querySelector('.num1');
+        let numOne=Number(num1.value);
+
+        const num2=document.querySelector('.num2');
+        let numTwo=Number(num2.value);
+
+            let result;
+         const operator=document.querySelector('#operator');
+         let operatorr=operator.value;
+
+         if(operatorr==='+'){
+           
+            result=numOne+numTwo;
+            document.querySelector('#demo').innerHTML=`${result}`;
+         }
+         else if(operatorr==='-'){
+            result=numOne-numTwo;
+            document.querySelector('#demo').innerHTML=`${result}`;
+         }
+         else if(operatorr==='*'){
+            result=numOne*numTwo;
+            document.querySelector('#demo').innerHTML=`${result}`;
+         }
+         else if(operatorr==='/'){
+            result=numOne/numTwo;
+            document.querySelector('#demo').innerHTML=`${result}`;
+         }
+     
+        }
+    </script>
+</body>
+</html>
