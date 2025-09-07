@@ -9,6 +9,7 @@
     </style>
 </head>
 <body>
+  <button class="sub" onclick="move()">subscribe</button>
   <!-- <p>yt button</p>
   <button class="sub" onclick="move()">subscribe</button>
   
@@ -36,21 +37,31 @@
 
     <p id="demo"></p>
     <script>
-       const grosoury={
+
+       const grosoury=
+       {
        rice:200,
        grain:300,
-
-       
-
-       
+       oats:400
       };
 
       grosoury.rice=500;
-      grosoury.mergin=400;
-      console.log(grosoury);
+        
+      localStorage.clear("rice");
+      
+      function move(){
+       
+        localStorage.setItem("rice",grosoury.rice);
+        localStorage.setItem("grain",grosoury.grain);
+        localStorage.setItem("oats",grosoury.oats);
+        
+      }
+        
+
+
       
 
-      document.getElementById("demo").innerHTML=(grosoury);
+      
     </script>
     
     
