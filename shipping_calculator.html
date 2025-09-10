@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        button{
+            background-color: rgb(18, 243, 18);
+            color:white;
+            padding:10px;
+            border-color:aquamarine;
+            border-radius: 20px;
+            cursor:pointer;
+        }
+        input{
+            padding:10px;
+            border-radius:20px;
+            color:red;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h3>shipping calculator: if (amt >40) shipping cost +10 otherwise free</h3>
+
+    <input class="number" onkeydown="handel(event)"> 
+    <button onclick="calcuate()">calcuate</button>
+    <p id="demo"></p>
+
+    <script>
+        function handel(event){
+            document.querySelector('#demo').innerHTML="typing....";
+            if(event.key==='Enter'){
+                
+                calcuate();
+            }
+        }
+       
+        function calcuate(){
+
+            const number=document.querySelector('.number');
+            num=Number(number.value);
+
+            if(num >=40){
+                document.querySelector('#demo').innerHTML=`cost without tax:$${num}`;
+            }
+            else if(num >=0 &&num <40){
+                num +=10;
+                document.querySelector('#demo').innerHTML=`cost with tax:$${num}`;
+            }
+            else if(num <0){
+              document.querySelector('#demo').innerHTML=`Number cannot be less than $0`;  
+            }
+
+            
+            
+
+        }
+    </script>
+</body>
+</html>

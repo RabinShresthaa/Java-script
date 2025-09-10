@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+
+
+    <input type="number" placeholder="enter the first nuymber" onkeydown="handel(event)" class="number1">
+    <select id="operator">
+        <option value="+">+</option>
+        <option value="-">-</option>
+        <option value="*">*</option>
+        <option value="/">/</option>
+    </select>
+    <input type="number" placeholder="enter the second nuymber" onkeydown="handel(event)" class="number2">
+
+    <button onclick="calculator()">calcuate</button>
+    <p class="display"> </p>
+
+
+    <script>
+        function handel(event){
+            if(event.key==='Enter'){
+                calculator();
+            }
+        }
+
+        function calculator(){
+            let result=0;
+
+            const num1=document.querySelector('.number1');
+            let numone=Number(num1.value);
+
+            const num2=document.querySelector('.number2');
+            let numtwo=Number(num2.value);
+
+            operator=document.querySelector('#operator').value;
+           
+            
+
+
+            switch (operator){
+
+                case '+':result=numone + numtwo;
+                document.querySelector('.display').innerHTML=`Result:${result}`;
+                break;
+
+                case '-':result=numone - numtwo;
+                document.querySelector('.display').innerHTML=`Result= ${result}`;
+                break;
+
+                case '*':result=numone * numtwo;
+                document.querySelector('.display').innerHTML=`Result= ${result}`;
+                break;
+
+                case '/':result=numone / numtwo;
+                document.querySelector('.display').innerHTML=`Result= ${result}`;
+                break;
+
+                default :
+                document.querySelector('.display').innerHTML=`invalid`;
+                break;
+
+                
+            }
+            localStorage.setItem("result",result);
+        }    
+    </script>
+
+</body>
+</html>

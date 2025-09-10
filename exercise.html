@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button>Add to cart</button>
+    <button onclick="cart(1)">+1</button>
+    <button onclick="cart(3)">+3</button>
+
+    <button>Remove from cart</button>
+    <button onclick="cart(-1)">-1</button>
+    <button onclick="cart(-2)">-2</button>
+
+    <button onclick="cart(0)">reset</button>
+
+    <p id="display"></p>
+
+    <script>
+
+        function event(){
+            document.querySelector('#display').innerHTML=`typing...`;
+        }
+        let result=0;
+
+        function cart(value){   
+
+        if(value >0 || value <0){
+        result +=value;
+
+        
+            }   
+        if(value==0){
+            result=0;
+            console.log(result);
+        }
+
+         document.querySelector('#display').innerHTML=`result ${result}`;
+         localStorage.setItem("result",result);
+         
+        }   
+    </script>
+</body>
+</html>

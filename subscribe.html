@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        button{
+            color:white;
+            background-color: black;
+            border-radius:30px;
+            padding:10px;
+            transition-duration: 2s;
+        }
+        button:hover{
+            background-color: rgb(19, 225, 19);
+            color:white;
+            transform:translateX(30px);
+            border-color:rgb(44, 99, 251);
+
+        }
+        
+    </style>
+</head>
+<body>
+    <h1>subscribe button</h1>
+    <button onclick="sub()" class="sub">subscribe</button>
+
+    <script>
+        function sub(value){
+            
+           const a =document.querySelector('button').innerHTML;
+           console.log(a);
+
+           if(a==="subscribe"){
+            document.querySelector('button').innerHTML="subscribed";
+           }
+           else if(a==="subscribed"){
+            document.querySelector('button').innerHTML="subscribe";
+           }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: black;
+            color:white;
+        }
+        button{
+            padding:10px;
+            background-color: black;
+            font-size: 30px;
+            transition-duration: 1s;
+            border-radius: 35px;
+            border-color:aquamarine;
+           
+
+        }
+        button:hover{
+            transform: translateY(-30px);
+            background-color: greenyellow;
+            color:black;
+        }
+        .reset{
+            margin-left: 50px;
+        }
+    </style>
+</head>
+<body> 
+    <h1>ROCk PAPER SCISSOR GAME</h1>
+    <button onclick="playermove('rock')" >✊</button>
+    <button onclick="playermove('paper')" >🤚</button>
+    <button onclick="playermove('scissor')" >✌️</button><br><br><br>
+
+    <button class="reset" onclick="playermove('reset')">❌</button>
+
+    <p id="display"></p>
+    <p id="demo"></p>
+
+    <script>
+         let count={
+            win:0,
+            loss:0,
+            tie:0
+         }
+
+        function playermove(playermove){
+            let result;
+            let move=Math.random();
+            let compmove;
+
+            if(playermove==='reset'){
+                count.win =0;
+                count.loss=0;
+                count.tie=0;
+                result='reset';
+            }
+            if(move >=0 && move <1/3){
+                compmove="rock";
+                console.log(compmove);
+            }
+            else if(move >=1/3 && move < 2/3){
+                compmove="paper";
+                console.log(compmove);
+
+            }
+            else if(move >=2/3 && move<1){
+                compmove="scissor";
+                console.log(compmove);
+
+            }
+
+            //player move and computermove
+            if(playermove==='rock'){
+                if(compmove==='rock'){
+                    result="tie";
+                    count.tie++;
+                }
+                else if(compmove==='paper'){
+                    result="loss";
+                    count.win++;
+                }
+                else if(compmove==='scissor'){
+                    result="tie";
+                    count.loss++;
+                }
+            }
+            else if(playermove==="paper"){
+                if(compmove==="rock"){
+                    result="win"
+                    count.win++;
+                }
+                else if(compmove==="paper"){
+                    result="tie";
+                    count.tie++;
+                }
+                else if(compmove==="scissor"){
+                    result="loose";
+                    count.loose++;
+                }
+            }
+            else if(playermove==="scissor"){
+                if(compmove==="rock"){
+                    result="loose";
+                    count.loose++;
+                }
+                else if(compmove==="paper"){
+                    result="win";
+                    count.win++;
+                }
+                else if(compmove==="scissor"){
+                    result="tie";
+                    count.tie++;
+                }
+            }
+            localStorage.setItem("win",count.win);
+            localStorage.setItem("loss",count.loss);
+            localStorage.setItem("tie",count.tie);
+            localStorage.removeItem("result");
+
+            document.querySelector('#display').innerHTML=`you picked ${playermove} computer picked ${compmove} result: ${result}`;
+            document.querySelector("#demo").innerHTML=`
+            win=${count.win}<br>
+            loss=${count.loss}<br>
+            tie=${count.tie}<br>
+
+            `
+        
+        }
+
+
+    </script>
+
+
+</body>
+</html>
