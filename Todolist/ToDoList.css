@@ -1,0 +1,58 @@
+body{
+    font-family: Arial;
+    
+}
+.display,.todogrid{
+    display:grid;
+    grid-template-columns: 200px 150px 100px;
+    column-gap: 10px;
+    row-gap: 10px;
+    align-items: center;
+
+}
+.todogrid{
+    margin-bottom:10px;
+    align-items: stretch;
+    
+}
+.input{
+    font-size: medium;
+    padding:5px;
+    border-radius: 12px;
+    color:black;
+    
+
+}
+.date{
+    font-size: medium;
+    padding:5px;
+    font-size: 15px;
+    border-radius: 12px;
+    color:black;
+}
+.button{
+    background-color: rgb(19, 239, 22);
+    color:white;
+    border-width:3px;
+    border-color:rgb(18, 18, 185);
+    font-size:15px;
+    cursor:pointer;
+    border-radius: 20px;
+}
+.delete{
+    background-color: rgb(210, 9, 9);
+    color:white;
+    border-color:rgb(9, 112, 222);
+    cursor:pointer;
+    padding:5px;
+    font-size: medium;
+    border-radius: 20px;
+}
+
+#box{
+    background-color: rgb(5, 111, 143);
+    color:white;
+    width:33%;
+    
+
+}
