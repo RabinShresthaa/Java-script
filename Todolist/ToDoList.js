@@ -6,7 +6,10 @@ const todolist=[{
     date:'2025-2-7'
 }];
 
-
+const add=document.querySelector('.button');
+add.addEventListener('click',()=>{
+    addtolist();
+})
 
 
 function addtolist(){
@@ -30,8 +33,8 @@ render();
 
 function render(){
     let result='';
-    for(let i=0; i<todolist.length; i++){
-        const todo=todolist[i];
+
+    todolist.forEach((todo,i)=>{
 
         const task=todo.task;
         const date=todo.date;
@@ -41,11 +44,20 @@ function render(){
 
         const html=`<div>${task} </div>
                     <div> ${date}</div>
-                    <button class="delete" onclick="todolist.splice(${i},1); render();">Delete</button>
+                    <button class="delete">Delete</button>
                    
         `;
         result=result+html;
-    }
+    });
     document.querySelector('.display').innerHTML=result;
+
+    document.querySelectorAll('.delete').forEach((dele,index)=>{
+        console.log(dele);
+        dele.addEventListener('click',()=>{
+            todolist.splice(index,1);
+            render();
+        });
+    });
+
 }
 

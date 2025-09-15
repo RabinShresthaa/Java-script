@@ -27,15 +27,19 @@
         .reset{
             margin-left: 50px;
         }
+        .autoplay{
+            color:white;
+        }
     </style>
 </head>
 <body> 
     <h1>ROCk PAPER SCISSOR GAME</h1>
-    <button onclick="playermove('rock')" >✊</button>
+    <button class="rock">✊</button>
     <button onclick="playermove('paper')" >🤚</button>
     <button onclick="playermove('scissor')" >✌️</button><br><br><br>
 
     <button class="reset" onclick="playermove('reset')">❌</button>
+    <button onclick="autoplay()" class="autoplay">Autoplay</button>
 
     <p id="display"></p>
     <p id="demo"></p>
@@ -43,9 +47,48 @@
     <script>
          let count={
             win:0,
-            loss:0,
+            loose:0,
             tie:0
          }
+
+         let isplaying=false;
+         let id;
+
+         
+         function autoplay(){
+            if(!isplaying){
+            id=setInterval(()=>{
+             
+                const play=playermove();
+                playermove(play);
+            },1000);
+            isplaying=true;
+         }else{
+            clearInterval(id);
+            isplaying=false;
+         }
+        }
+
+        const rock=document.querySelector('.rock');
+        rock.addEventListener('click',()=>{
+            playermove('rock');
+        });
+        document.body.addEventListener('keydown',(event)=>{
+
+            console.log(event);
+            if(event.key==='r'){
+                playermove('rock');
+            }else if(event.key==='p'){
+                playermove('paper');
+            }else if(event.key==='s'){
+                playermove('scissor');
+            }
+            else{
+                console.log('only r p s is valid');
+            }
+            
+        });
+
 
         function playermove(playermove){
             let result;
@@ -54,7 +97,7 @@
 
             if(playermove==='reset'){
                 count.win =0;
-                count.loss=0;
+                count.loose=0;
                 count.tie=0;
                 result='reset';
             }
@@ -72,6 +115,7 @@
                 console.log(compmove);
 
             }
+            
 
             //player move and computermove
             if(playermove==='rock'){
@@ -80,12 +124,12 @@
                     count.tie++;
                 }
                 else if(compmove==='paper'){
-                    result="loss";
-                    count.win++;
+                    result="loose";
+                    count.loose++;
                 }
                 else if(compmove==='scissor'){
-                    result="tie";
-                    count.loss++;
+                    result="win";
+                    count.win++;
                 }
             }
             else if(playermove==="paper"){
@@ -98,13 +142,13 @@
                     count.tie++;
                 }
                 else if(compmove==="scissor"){
-                    result="loose";
+                    result="loss";
                     count.loose++;
                 }
             }
             else if(playermove==="scissor"){
                 if(compmove==="rock"){
-                    result="loose";
+                    result="loss";
                     count.loose++;
                 }
                 else if(compmove==="paper"){
@@ -117,20 +161,22 @@
                 }
             }
             localStorage.setItem("win",count.win);
-            localStorage.setItem("loss",count.loss);
+            localStorage.setItem("loss",count.loose);
             localStorage.setItem("tie",count.tie);
             localStorage.removeItem("result");
 
             document.querySelector('#display').innerHTML=`you picked ${playermove} computer picked ${compmove} result: ${result}`;
             document.querySelector("#demo").innerHTML=`
             win=${count.win}<br>
-            loss=${count.loss}<br>
+            loss=${count.loose}<br>
             tie=${count.tie}<br>
 
             `
+            return compmove;
         
         }
-
+       
+        
 
     </script>
 
