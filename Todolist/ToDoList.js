@@ -1,15 +1,13 @@
-const todolist=[{
-    task:'make dinner',
-    date:'2022-12-22'
-},{
-    task:'wash clothes',
-    date:'2025-2-7'
-}];
+const todolist=JSON.parse(localStorage.getItem('task'));
+
+    function savetols(){
+        localStorage.setItem('task',JSON.stringify(todolist));
+    }
 
 const add=document.querySelector('.button');
 add.addEventListener('click',()=>{
     addtolist();
-})
+});
 
 
 function addtolist(){
@@ -27,6 +25,8 @@ function addtolist(){
     task.value='';
     date.value='';
     render();
+    savetols()
+    
 }
  
 render();
@@ -39,8 +39,7 @@ function render(){
         const task=todo.task;
         const date=todo.date;
 
-        localStorage.setItem("date",`${date}`);
-        localStorage.setItem("task",`${task}`);
+        
 
         const html=`<div>${task} </div>
                     <div> ${date}</div>
