@@ -20,27 +20,56 @@
 
     <script>
 
-        function event(){
-            document.querySelector('#display').innerHTML=`typing...`;
+        function dogs(){
+            return new Promise((resolve,reject)=>{
+                setTimeout(()=>{
+                    const dogwalk=true;
+
+                    if(dogwalk){
+                        // console.log('dog is walking');
+                        resolve('dog is sitting');
+                    }else{
+                        // console.log('dog is sitting');
+                        reject('dog is sitting');
+                    }
+                },2000);
+            });
         }
-        let result=0;
+        function cats(){
+            return new Promise((resolve,reject)=>{
+                setTimeout(()=>{
+                    const catbath=false;
+                    if(catbath){
+                        // console.log('cat took a bath');
+                        resolve('cat took a bath')
+                    }else{
+                        // console.log('cat is dirty');
+                        reject('cat is dirty');
+                    }
+                },2000);
+            });
+        }
 
-        function cart(value){   
+        async function animals(){
+            try{
+            const aboutdog=await dogs();
+            const aboutcats=await cats();
 
-        if(value >0 || value <0){
-        result +=value;
+            }
+            catch(err){
+                console.error(err);
+            }
+            
+
+            console.log(aboutdog,aboutcats);
+        }
+
+        animals();
+
+
+
 
         
-            }   
-        if(value==0){
-            result=0;
-            console.log(result);
-        }
-
-         document.querySelector('#display').innerHTML=`result ${result}`;
-         localStorage.setItem("result",result);
-         
-        }   
     </script>
 </body>
 </html>
